@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 function Square({ value, onSquareClick }) {
   return (
+    // Set value of X or O in square when clicked
     <button className="square" onClick={onSquareClick}>
       {value}
     </button>
@@ -9,15 +10,18 @@ function Square({ value, onSquareClick }) {
 }
 
 export default function Board() {
+  // Create a state of the board that's an array of null values for each square on the board
   const [squares, setSquares] = useState(Array(9).fill(null));
 
+  // Update state of squares array when a square is clicked
   function handleClick(i) {
-    const nextSquares = squares.slice();
-    nextSquares[i] = 'X';
-    setSquares(nextSquares);
+    const nextSquares = squares.slice(); // Create a copy of the squares array
+    nextSquares[i] = 'X'; // Set value of clicked square
+    setSquares(nextSquares); // Update state of squares with new array with clicked square value
   }
 
   return (
+    // HTML structure of the board with 3 rows and 3 columns of squares
     <>
       <div className="board-row">
         <Square value={squares[0]} onSquareClick={() => handleClick(0)} />
