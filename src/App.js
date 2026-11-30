@@ -17,6 +17,9 @@ export default function Board() {
 
   // Update state of squares array when a square is clicked
   function handleClick(i) {
+    if (squares[i]) {
+      return; // Stops other player from using a square that's already been clicked
+    }
     const nextSquares = squares.slice(); // Create a copy of the squares array
     if (xIsNext) {
       nextSquares[i] = 'X'; // Set value of clicked square
