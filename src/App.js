@@ -9,12 +9,7 @@ function Square({ value, onSquareClick }) {
   );
 }
 
-export default function Board() {
-  // Keep track of who's turn it is with a state variable
-  const [xIsNext, setXIsNext] = useState(true);
-  // Create a state of the board that's an array of null values for each square on the board
-  const [squares, setSquares] = useState(Array(9).fill(null));
-
+function Board({ xIsNext, squares, onPlay }) {
   // Update state of squares array when a square is clicked
   function handleClick(i) {
     if (squares[i] || calculateWinner(squares)) {
@@ -26,8 +21,7 @@ export default function Board() {
     } else {
       nextSquares[i] = 'O'; // Set value of clicked square
     }
-    setSquares(nextSquares); // Update state of squares with new array with clicked square value
-    setXIsNext(!xIsNext); // Switch turns
+    onPlay(nextSquares); // Update the state of the squares array in the parent component
   }
 
   const winner = calculateWinner(squares);
@@ -58,6 +52,28 @@ export default function Board() {
         <Square value={squares[8]} onSquareClick={() => handleClick(8)} />
       </div>
     </>
+  );
+}
+
+export default function Game() {
+  const [xIsNext, setXIsNext] = useState(true);
+  const [history, setHistory] = useState([Array(9).fill(null)]);
+  const currentSquares = history[history.length - 1];
+
+  function handlePlay(nextSquares) {
+    setHistory([...history, nextSquares]);
+    setXIsNext(!xIsNext);
+  }
+
+  return (
+    <div className="game">
+      <div className="game-board">
+        <Board xIsNext={xIsNext} squares={currentSquares} onPlay={handlePlay} />
+      </div>
+      <div className="game-info">
+        <ol>{/* TODO */}</ol>
+      </div>
+    </div>
   );
 }
 
