@@ -10,14 +10,21 @@ function Square({ value, onSquareClick }) {
 }
 
 export default function Board() {
+  // Keep track of who's turn it is with a state variable
+  const [xIsNext, setXIsNext] = useState(true);
   // Create a state of the board that's an array of null values for each square on the board
   const [squares, setSquares] = useState(Array(9).fill(null));
 
   // Update state of squares array when a square is clicked
   function handleClick(i) {
     const nextSquares = squares.slice(); // Create a copy of the squares array
-    nextSquares[i] = 'X'; // Set value of clicked square
+    if (xIsNext) {
+      nextSquares[i] = 'X'; // Set value of clicked square
+    } else {
+      nextSquares[i] = 'O'; // Set value of clicked square
+    }
     setSquares(nextSquares); // Update state of squares with new array with clicked square value
+    setXIsNext(!xIsNext); // Switch turns
   }
 
   return (
